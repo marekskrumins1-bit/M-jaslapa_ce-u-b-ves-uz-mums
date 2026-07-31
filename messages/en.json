@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "homeTitle": "BAUWER — road construction in Latvia",
+    "homeDescription": "Professional road construction, asphalt paving and infrastructure works across Latvia.",
+    "servicesTitle": "Services — BAUWER",
+    "servicesDescription": "Asphalt paving, block paving, earthworks, utilities, snow clearing and documentation approvals.",
+    "projectsTitle": "Projects — BAUWER",
+    "projectsDescription": "Completed road construction and infrastructure projects in Latvia.",
+    "galleryTitle": "Gallery — BAUWER",
+    "galleryDescription": "Photos from construction sites and finished projects.",
+    "contactTitle": "Contact — BAUWER",
+    "contactDescription": "Get in touch about road construction and repair works."
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "brand": "BAUWER",
+    "headline": "Quality road construction and infrastructure",
+    "supporting": "We build and repair roads, streets and sites — from base layers to finished asphalt across Latvia.",
+    "ctaPrimary": "Request a quote",
+    "ctaSecondary": "View projects",
+    "imageAlt": "Asphalt paving and road construction machinery on site"
+  },
+  "services": {
+    "title": "Services",
+    "supporting": "Six core services — from paving to documentation and approvals.",
+    "items": {
+      "asphalt": {
+        "title": "Asphalt paving",
+        "description": "New asphalt surfaces and rehabilitation of existing roads with modern equipment."
+      },
+      "paving": {
+        "title": "Block paving",
+        "description": "Durable paving for sidewalks, yards and access roads with precise detailing."
+      },
+      "earthworks": {
+        "title": "Earthworks",
+        "description": "Excavation, grading and base preparation for the next construction stage."
+      },
+      "utilities": {
+        "title": "Utility networks",
+        "description": "Installation of water, sewer and other utility networks on site."
+      },
+      "snow": {
+        "title": "Winter snow clearing",
+        "description": "Keeping roads, parking areas and sites clear through the winter season."
+      },
+      "documentation": {
+        "title": "Documentation & approvals",
+        "description": "Coordinating permits and paperwork with RDĀMD, municipalities and Latvijas Valsts ceļi."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "supporting": "Selected works that show quality and experience.",
+    "empty": "Projects will be added soon.",
+    "viewAll": "All projects"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "supporting": "Sites and progress from the field.",
+    "empty": "Gallery will be updated soon."
+  },
+  "contact": {
+    "title": "Contact",
+    "supporting": "Tell us about your project — we reply on business days.",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "mapTitle": "Company location on the map",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "submit": "Send",
+      "sending": "Sending…",
+      "success": "Thank you! Your message was sent.",
+      "error": "Could not send. Please try again.",
+      "honeypot": "Leave this field empty"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "tagline": "Reliable road construction and infrastructure from Bauska.",
+    "navHeading": "Navigation",
+    "contactHeading": "Contact"
+  },
+  "common": {
+    "learnMore": "Learn more"
+  }
+}

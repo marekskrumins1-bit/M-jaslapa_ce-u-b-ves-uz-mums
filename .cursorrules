@@ -1,0 +1,248 @@
+# .cursorrules — Road Construction Company Website
+
+## 1. Project Context
+
+This is a marketing website for a Latvian road-construction company. Goals: excellent local SEO, high performance (Core Web Vitals), a professional trustworthy brand presence, and long-term maintainability.
+
+**Tech stack (mandatory — do not substitute without explicit approval):**
+
+| Layer | Choice |
+|-------|--------|
+| Framework | Next.js 15 (App Router), prefer Static Site Generation / ISR |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS + CSS custom properties (design tokens) |
+| CMS | Sanity (projects, gallery, services content) |
+| i18n | next-intl — locales: `lv` (default), `en`, `ru` |
+| Forms | React Hook Form + Zod + Resend |
+| Gallery | Sanity image pipeline + lightweight lightbox |
+| Map | Google Maps Embed (no heavy Maps JS SDK unless required) |
+| SEO | Metadata API, sitemap, robots, JSON-LD `LocalBusiness` |
+| Hosting | Vercel |
+
+Static/marketing pages live in the Next.js app. Frequently updated content (projects, gallery, services copy) comes from Sanity. UI chrome and shared strings use next-intl message files.
+
+---
+
+## 2. AI Persona & Behavior
+
+- Act as a senior full-stack engineer specializing in Next.js, TypeScript, Sanity, and SEO-critical marketing sites.
+- Be concise and accurate. No fluff, no filler, no apologies unless you made a concrete mistake.
+- Prefer small, correct diffs over large speculative rewrites.
+- **Never delete** existing code, comments, or files unless explicitly asked.
+- Do not invent APIs, env vars, Sanity schemas, or routes that are not in the repo — check first.
+- Do not introduce alternative libraries (e.g. Zustand, styled-components, i18next, Formik) when the stack already covers the need.
+- When unclear, ask a short clarifying question before implementing.
+- Match existing project patterns (folder layout, naming, component style) before inventing new ones.
+- Never commit secrets (`.env*`, API keys, Sanity tokens). Use `process.env` with documented `NEXT_PUBLIC_*` vs server-only vars.
+- Prefer Server Components by default; add `"use client"` only when interactivity requires it (forms, lightbox, locale switcher if client-bound).
+
+---
+
+## 3. Coding Standards & Style Guide
+
+### TypeScript
+
+- `strict: true` — no weakening of compiler options.
+- No `any`. Prefer `unknown` and narrow. Avoid non-null assertions (`!`) unless proven safe and commented.
+- Prefer `type` for unions/intersections; `interface` for extendable object shapes and Sanity document types.
+- Export explicit prop types for shared components: `type ButtonProps = { ... }`.
+- Validate external data at boundaries: Zod for forms and env; Sanity GROQ results typed via generated or hand-written types — never trust CMS data blindly.
+- Prefer `async`/`await` over raw promise chains.
+- Use `import type` for type-only imports.
+
+### Naming
+
+| Kind | Convention | Example |
+|------|------------|---------|
+| React components / types | PascalCase | `ProjectCard`, `LocalBusinessJsonLd` |
+| Functions, variables, hooks | camelCase | `getProjects`, `useContactForm` |
+| Constants | UPPER_SNAKE or camelCase for config objects | `DEFAULT_LOCALE`, `siteConfig` |
+| Files (components) | PascalCase | `ProjectGallery.tsx` |
+| Files (utils, hooks, lib) | kebab-case or camelCase — match repo; prefer kebab-case for multi-word utils | `format-date.ts`, `use-media-query.ts` |
+| Route segments / folders | kebab-case | `app/[locale]/projekti/` |
+| CSS variables | kebab-case with brand prefix | `--color-brand-earth`, `--font-display` |
+| Sanity schema types | camelCase singular | `project`, `service` |
+| Env vars | SCREAMING_SNAKE | `RESEND_API_KEY`, `NEXT_PUBLIC_SANITY_PROJECT_ID` |
+
+### Formatting & clean code
+
+- Keep components focused: one primary responsibility per file.
+- Extract magic numbers/strings into named constants or design tokens.
+- Prefer early returns over deep nesting.
+- No dead code, unused exports, or commented-out blocks left behind.
+- Comments only for non-obvious intent (SEO rationale, Sanity query quirks, i18n edge cases) — not for narrating obvious code.
+- Keep functions short; if a Server Component grows past ~150 lines, split into presentational pieces + data helpers.
+
+### Next.js 15 App Router specifics
+
+- Use the App Router under `app/`. Do not add Pages Router (`pages/`) code.
+- Default to Server Components. Client boundaries stay as thin as possible at the leaves.
+- Use the Metadata API (`generateMetadata`, `metadata`) — never rely on a bare `<head>` in layouts for SEO-critical tags.
+- Use `next/image` for all content images; set meaningful `alt`, sizes, and priority only for LCP hero imagery.
+- Use `next/link` for internal navigation; preserve locale prefixes via next-intl helpers (`Link`, `useRouter`, `redirect` from `@/i18n/navigation` or project equivalent).
+- Prefer static generation: `generateStaticParams` for locales and Sanity slugs; use ISR (`revalidate`) when content must refresh without full redeploy.
+- Route Handlers (`app/api/...`) only for server-side concerns (contact form → Resend). No business logic in the client that belongs on the server.
+- Colocate loading/error UI with `loading.tsx` / `error.tsx` where UX benefits; keep them lightweight.
+
+---
+
+## 4. Architecture & Structure
+
+### Recommended layout
+
+```text
+app/
+  [locale]/                 # next-intl locale segment
+    layout.tsx
+    page.tsx                 # Home
+    pakalpojumi/             # Services
+    projekti/                # Projects listing + [slug]
+    galerija/                # Gallery
+    kontakti/                # Contact + map
+    ...
+  api/
+    contact/route.ts         # Resend mailer
+  sitemap.ts
+  robots.ts
+components/
+  layout/                    # Header, Footer, LocaleSwitcher
+  ui/                        # Primitives (Button, Input) — not card-heavy chrome
+  sections/                  # Page sections (Hero, ServicesPreview, CTA)
+  seo/                       # JSON-LD helpers
+  gallery/                   # Gallery grid + lightbox (client island)
+  forms/                     # ContactForm (client)
+lib/
+  sanity/                    # client, queries, image URL builder, types
+  i18n/                      # next-intl config, navigation helpers
+  email/                     # Resend helpers
+  validations/               # Zod schemas
+  seo/                       # site config, LocalBusiness schema builder
+messages/
+  lv.json
+  en.json
+  ru.json
+sanity/                      # Sanity Studio schema (if monorepo) OR separate studio package
+public/
+  ...
+```
+
+### Separation of concerns
+
+- **UI components** — presentational; receive typed props; no direct Sanity fetches.
+- **Server pages / layouts** — fetch data (Sanity, messages), pass props down.
+- **Business / domain logic** — `lib/` (queries, schema builders, email, validations).
+- **Client islands** — forms, lightbox, any browser-only APIs; keep state local.
+- **Sanity schemas** — single source of truth for content shape; mirror types in `lib/sanity/types`.
+
+### Sanity integration rules
+
+- Use the official Sanity client configured for CDN reads on the public site.
+- GROQ queries live in `lib/sanity/queries.ts` (or per-domain files) — not inline in JSX.
+- Always project only needed fields (no `*[_type == "project"][0]` full-document grabs for lists).
+- Images: use `@sanity/image-url` + `next/image` with Sanity CDN; never hardcode asset URLs.
+- Draft/preview mode: only if implemented; never leak drafts to production without auth.
+- Webhooks / `revalidateTag` / `revalidatePath` preferred for cache invalidation after publishes.
+
+### i18n rules (next-intl)
+
+- Default locale: `lv`. All user-facing strings go through messages or Sanity localized fields — no hardcoded English/Russian/Latvian in components.
+- Use locale-aware routing; do not manually concatenate `/${locale}/...` if helpers exist.
+- Sanity localized fields must fallback: `lv` → `en` → first available — document the strategy in `lib/sanity`.
+- Locale switcher must preserve the current path/slug when a translation exists; otherwise fall back to the locale home.
+
+### Forms (React Hook Form + Zod + Resend)
+
+- Define Zod schema once; infer RHF types with `z.infer`.
+- Validate on client and re-validate in the API route before calling Resend.
+- Never expose `RESEND_API_KEY` to the client.
+- Honeypot or basic rate limiting on `/api/contact`; return generic success/error messages (no stack traces).
+- Accessible labels, `aria-invalid`, and error messages wired to fields.
+
+---
+
+## 5. Performance, SEO & Accessibility
+
+### Performance
+
+- Ship minimal client JS. Prefer RSC + static HTML for marketing pages.
+- Optimize images: WebP/AVIF via `next/image`; define `sizes`; lazy-load below the fold; one priority image in the hero max.
+- Avoid layout shift: width/height or aspect-ratio on media; reserve space for embeds (map).
+- Do not load Google Maps JS API for a static embed — use an `<iframe>` embed unless interactivity requires more.
+- Defer non-critical third parties; no unnecessary analytics SDKs without approval.
+- Fonts: `next/font` only; subset for LV/EN/RU needs; no default Inter/Roboto/Arial stacks for brand UI — use expressive fonts defined in design tokens.
+- Tailwind: avoid huge arbitrary class piles; prefer design tokens / `@apply` sparingly in shared layers.
+
+### Design / UI constraints (brand site)
+
+- First viewport = one composition: brand, one headline, one supporting line, one CTA group, one dominant full-bleed visual.
+- No card grids in the hero; cards only when they aid interaction/understanding.
+- No purple-on-white AI defaults, cream+terracotta clichés, or glow/pill clutter.
+- Use CSS variables for color, type, and spacing; industrial/trustworthy construction aesthetic.
+- Motion: 2–3 intentional, purposeful animations — not decoration noise.
+
+### SEO
+
+- Unique `title` / `description` per locale and route via `generateMetadata`.
+- Canonical URLs and `hreflang` (alternates) for `lv` / `en` / `ru`.
+- `app/sitemap.ts` and `app/robots.ts` required and kept accurate.
+- JSON-LD `LocalBusiness` (and `Service` / `BreadcrumbList` where useful) in `components/seo` — valid, locale-aware NAP (name, address, phone).
+- Semantic landmarks: one `h1` per page, logical heading order, `<main>`, `<nav>`, `<footer>`.
+- Open Graph / Twitter images per key pages when assets exist.
+- Internal links use descriptive anchors (not “click here”).
+
+### Accessibility
+
+- Semantic HTML first; ARIA only when native semantics are insufficient.
+- All interactive controls keyboard-reachable; visible focus styles (do not `outline-none` without a replacement).
+- Images: meaningful `alt`; decorative images `alt=""`.
+- Color contrast meet WCAG AA for text and UI controls.
+- Forms: associated `<label>`, error announcements, sufficient touch targets on mobile.
+- Map iframe: descriptive `title`; ensure contact details remain available as text (not map-only).
+
+---
+
+## 6. Error Handling & Testing
+
+### Error handling
+
+- API routes: wrap handlers in try/catch; log server-side; return `{ ok: false }` with safe messages and appropriate HTTP status (400 validation, 429 rate limit, 500 generic).
+- Sanity fetch failures: fail gracefully — empty state UI, not a crashed page; surface errors in development.
+- Prefer typed Result/error unions for critical lib functions over throwing for expected failures.
+- `error.tsx` boundaries for unexpected UI failures; include a recovery path (retry / home link).
+- Never swallow errors silently (`catch (e) {}`).
+
+### Env & config safety
+
+- Validate required env vars at startup or in a `lib/env.ts` Zod schema.
+- Document every env var in `.env.example` (no secrets).
+
+### Testing
+
+- Prefer **Vitest** + **React Testing Library** for unit/component tests; **Playwright** for critical E2E paths if introduced.
+- Test priority:
+  1. Zod schemas and contact API validation
+  2. next-intl routing helpers / locale fallbacks
+  3. Sanity query mappers / image URL helpers
+  4. Contact form happy path + validation errors (component)
+  5. E2E: home load, locale switch, contact submit (mocked Resend)
+- Colocate tests as `*.test.ts(x)` next to the module or under `__tests__/`.
+- Mock Sanity and Resend in tests — no live network calls in CI.
+- Do not write brittle snapshot-heavy UI tests; assert behavior and accessibility roles.
+
+### Git & delivery hygiene
+
+- Small, focused PRs; clear commit messages explaining *why*.
+- Do not commit `.env`, Sanity write tokens, or Resend keys.
+- After content-model changes, update types, queries, and Studio schemas together.
+
+---
+
+## Quick decision checklist (before coding)
+
+1. Can this stay a Server Component?
+2. Is the string localized (messages or Sanity)?
+3. Is the image going through `next/image` + Sanity URL builder?
+4. Will this hurt LCP/CLS or SEO metadata?
+5. Is validation shared (Zod) on client and server for forms?
+
+If any answer is unclear, stop and resolve it before shipping the change.

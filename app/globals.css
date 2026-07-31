@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+:root {
+  --color-bg: #f4f5f6;
+  --color-surface: #ffffff;
+  --color-fg: #121416;
+  --color-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-ink: #121416;
+  --color-asphalt: #2a2f36;
+  --color-fg-on-dark: #ffffff;
+  --color-accent: #e8921a;
+  --color-accent-hover: #f0a534;
+  --font-display: var(--font-barlow);
+  --font-body: var(--font-source-sans);
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-fg);
+  --color-ink: #121416;
+  --color-ink-soft: #1c1f24;
+  --color-asphalt: #2a2f36;
+  --color-asphalt-light: #3a4149;
+  --color-mist: #f4f5f6;
+  --color-chalk: #ffffff;
+  --color-steel: #6b7280;
+  --color-steel-dark: #4b5563;
+  --color-accent: #e8921a;
+  --color-accent-hover: #f0a534;
+  --color-accent-muted: #c47a12;
+  --font-sans: var(--font-body), "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: var(--font-barlow), "Barlow Condensed", "Arial Narrow",
+    sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, white);
+}

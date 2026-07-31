@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "homeTitle": "BAUWER — ceļu būve un remonts Latvijā",
+    "homeDescription": "Profesionāla ceļu būve, asfaltēšana un infrastruktūras darbi. Uzticams partneris privātajiem un pašvaldību projektiem.",
+    "servicesTitle": "Pakalpojumi — BAUWER",
+    "servicesDescription": "Asfaltēšana, bruģēšana, zemes darbi, inženiertīkli, sniega tīrīšana un dokumentācijas saskaņošana.",
+    "projectsTitle": "Projekti — BAUWER",
+    "projectsDescription": "Mūsu realizētie ceļu būves un infrastruktūras projekti Latvijā.",
+    "galleryTitle": "Galerija — BAUWER",
+    "galleryDescription": "Fotogrāfijas no būvlaukumiem un pabeigtiem objektiem.",
+    "contactTitle": "Kontakti — BAUWER",
+    "contactDescription": "Sazinieties ar mums par ceļu būves un remonta darbiem."
+  },
+  "nav": {
+    "home": "Sākums",
+    "services": "Pakalpojumi",
+    "projects": "Projekti",
+    "gallery": "Galerija",
+    "contact": "Kontakti",
+    "openMenu": "Atvērt izvēlni",
+    "closeMenu": "Aizvērt izvēlni"
+  },
+  "hero": {
+    "brand": "BAUWER",
+    "headline": "Kvalitatīva ceļu būve un infrastruktūras izbūve",
+    "supporting": "Būvējam un remontējam ceļus, ielas un teritorijas — no pamatnes līdz gatavam asfalta segumam visā Latvijā.",
+    "ctaPrimary": "Saņemt piedāvājumu",
+    "ctaSecondary": "Skatīt projektus",
+    "imageAlt": "Asfalta ieklāšana un ceļu būves tehnika būvlaukumā"
+  },
+  "services": {
+    "title": "Pakalpojumi",
+    "supporting": "Seši pamatpakalpojumi — no segumu ierīkošanas līdz dokumentācijas saskaņošanai.",
+    "items": {
+      "asphalt": {
+        "title": "Asfaltēšana",
+        "description": "Jaunu asfalta segumu ieklāšana un esošo ceļu atjaunošana ar modernu tehniku."
+      },
+      "paving": {
+        "title": "Bruģēšana",
+        "description": "Ietvju, laukumu un piebraucamo ceļu bruģēšana precīzi un izturīgi."
+      },
+      "earthworks": {
+        "title": "Zemes darbi",
+        "description": "Rakšana, planēšana un pamatnes sagatavošana nākamajiem būvdarbiem."
+      },
+      "utilities": {
+        "title": "Inženiertīklu izbūve",
+        "description": "Ūdensvada, kanalizācijas un citu inženiertīklu ierīkošana objektā."
+      },
+      "snow": {
+        "title": "Sniega tīrīšana ziemā",
+        "description": "Ceļu, stāvvietu un teritoriju uzturēšana ziemas sezonā."
+      },
+      "documentation": {
+        "title": "Dokumentācijas saskaņošana",
+        "description": "Projektu un atļauju saskaņošana ar RDĀMD, pašvaldībām un Latvijas Valsts ceļiem."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projekti",
+    "supporting": "Atlasīti darbi, kas demonstrē kvalitāti un pieredzi.",
+    "empty": "Projekti drīzumā tiks pievienoti.",
+    "viewAll": "Visi projekti"
+  },
+  "gallery": {
+    "title": "Galerija",
+    "supporting": "Objekti un darba gaita no būvlaukuma.",
+    "empty": "Galerija drīzumā tiks papildināta."
+  },
+  "contact": {
+    "title": "Kontakti",
+    "supporting": "Pastāstiet par projektu — atbildēsim darba dienā.",
+    "phone": "Tālrunis",
+    "email": "E-pasts",
+    "address": "Adrese",
+    "mapTitle": "Uzņēmuma atrašanās vieta kartē",
+    "form": {
+      "name": "Vārds",
+      "email": "E-pasts",
+      "phone": "Tālrunis",
+      "message": "Ziņa",
+      "submit": "Nosūtīt",
+      "sending": "Sūta…",
+      "success": "Paldies! Ziņa nosūtīta.",
+      "error": "Neizdevās nosūtīt. Mēģiniet vēlreiz.",
+      "honeypot": "Atstājiet šo lauku tukšu"
+    }
+  },
+  "footer": {
+    "rights": "Visas tiesības aizsargātas.",
+    "tagline": "Uzticama ceļu būve un infrastruktūra no Bauskas.",
+    "navHeading": "Navigācija",
+    "contactHeading": "Kontakti"
+  },
+  "common": {
+    "learnMore": "Uzzināt vairāk"
+  }
+}
