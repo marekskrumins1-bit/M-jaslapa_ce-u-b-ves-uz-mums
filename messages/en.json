@@ -34,27 +34,33 @@
     "items": {
       "asphalt": {
         "title": "Asphalt paving",
-        "description": "New asphalt surfaces and rehabilitation of existing roads with modern equipment."
+        "description": "New asphalt surfaces and rehabilitation of existing roads with modern equipment.",
+        "imageAlt": "Asphalt paving on a road construction site"
       },
       "paving": {
         "title": "Block paving",
-        "description": "Durable paving for sidewalks, yards and access roads with precise detailing."
+        "description": "Durable paving for sidewalks, yards and access roads with precise detailing.",
+        "imageAlt": "Block paving and stone surface works"
       },
       "earthworks": {
         "title": "Earthworks",
-        "description": "Excavation, grading and base preparation for the next construction stage."
+        "description": "Excavation, grading and base preparation for the next construction stage.",
+        "imageAlt": "Excavator performing earthworks on site"
       },
       "utilities": {
         "title": "Utility networks",
-        "description": "Installation of water, sewer and other utility networks on site."
+        "description": "Installation of water, sewer and other utility networks on site.",
+        "imageAlt": "Utility and cable network installation"
       },
       "snow": {
         "title": "Winter snow clearing",
-        "description": "Keeping roads, parking areas and sites clear through the winter season."
+        "description": "Keeping roads, parking areas and sites clear through the winter season.",
+        "imageAlt": "Winter road and snow clearing"
       },
       "documentation": {
         "title": "Documentation & approvals",
-        "description": "Coordinating permits and paperwork with RDĀMD, municipalities and Latvijas Valsts ceļi."
+        "description": "Coordinating permits and paperwork with RDĀMD, municipalities and Latvijas Valsts ceļi.",
+        "imageAlt": "Construction documents and drawings"
       }
     }
   },

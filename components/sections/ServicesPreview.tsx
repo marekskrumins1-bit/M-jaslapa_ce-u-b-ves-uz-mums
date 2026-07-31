@@ -1,31 +1,7 @@
-import {
-  ClipboardCheck,
-  Grid3x3,
-  Layers,
-  Network,
-  Shovel,
-  Snowflake,
-  type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { serviceKeys, serviceMedia } from "@/lib/services";
 import { siteConfig } from "@/lib/seo/site-config";
-
-type ServiceKey =
-  | "asphalt"
-  | "paving"
-  | "earthworks"
-  | "utilities"
-  | "snow"
-  | "documentation";
-
-const services: { key: ServiceKey; icon: LucideIcon }[] = [
-  { key: "asphalt", icon: Layers },
-  { key: "paving", icon: Grid3x3 },
-  { key: "earthworks", icon: Shovel },
-  { key: "utilities", icon: Network },
-  { key: "snow", icon: Snowflake },
-  { key: "documentation", icon: ClipboardCheck },
-];
 
 export async function ServicesPreview() {
   const t = await getTranslations("services");
@@ -44,28 +20,43 @@ export async function ServicesPreview() {
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {services.map(({ key, icon: Icon }) => (
-            <li key={key} className="h-full">
-              <article className="group flex h-full flex-col border border-steel/20 bg-chalk p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_16px_40px_rgba(18,20,22,0.12)] sm:p-7">
-                <div className="flex h-12 w-12 items-center justify-center border border-accent/25 bg-accent/10 text-accent transition duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
-                  <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
-                </div>
+          {serviceKeys.map((key) => {
+            const media = serviceMedia[key];
 
-                <h3 className="mt-5 font-display text-xl font-bold tracking-wide text-ink">
-                  {t(`items.${key}.title`)}
-                </h3>
+            return (
+              <li key={key} className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden border border-steel/20 bg-chalk transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_16px_40px_rgba(18,20,22,0.12)]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-asphalt">
+                    <Image
+                      src={media.src}
+                      alt={t(`items.${key}.imageAlt`)}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                      style={{ objectPosition: media.objectPosition }}
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent"
+                      aria-hidden
+                    />
+                    <span
+                      className="absolute bottom-0 left-0 h-1 w-12 bg-accent transition-all duration-300 group-hover:w-20"
+                      aria-hidden
+                    />
+                  </div>
 
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-steel sm:text-[0.95rem]">
-                  {t(`items.${key}.description`)}
-                </p>
-
-                <span
-                  className="mt-6 block h-0.5 w-8 bg-accent transition-all duration-300 group-hover:w-14"
-                  aria-hidden
-                />
-              </article>
-            </li>
-          ))}
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <h3 className="font-display text-xl font-bold tracking-wide text-ink">
+                      {t(`items.${key}.title`)}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-steel sm:text-[0.95rem]">
+                      {t(`items.${key}.description`)}
+                    </p>
+                  </div>
+                </article>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

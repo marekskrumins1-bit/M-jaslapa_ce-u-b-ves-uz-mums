@@ -34,27 +34,33 @@
     "items": {
       "asphalt": {
         "title": "Asfaltēšana",
-        "description": "Jaunu asfalta segumu ieklāšana un esošo ceļu atjaunošana ar modernu tehniku."
+        "description": "Jaunu asfalta segumu ieklāšana un esošo ceļu atjaunošana ar modernu tehniku.",
+        "imageAlt": "Asfalta ieklāšana ceļu būves objektā"
       },
       "paving": {
         "title": "Bruģēšana",
-        "description": "Ietvju, laukumu un piebraucamo ceļu bruģēšana precīzi un izturīgi."
+        "description": "Ietvju, laukumu un piebraucamo ceļu bruģēšana precīzi un izturīgi.",
+        "imageAlt": "Bruģēts segums un bruģakmens darbi"
       },
       "earthworks": {
         "title": "Zemes darbi",
-        "description": "Rakšana, planēšana un pamatnes sagatavošana nākamajiem būvdarbiem."
+        "description": "Rakšana, planēšana un pamatnes sagatavošana nākamajiem būvdarbiem.",
+        "imageAlt": "Ekskavators veic zemes darbus būvlaukumā"
       },
       "utilities": {
         "title": "Inženiertīklu izbūve",
-        "description": "Ūdensvada, kanalizācijas un citu inženiertīklu ierīkošana objektā."
+        "description": "Ūdensvada, kanalizācijas un citu inženiertīklu ierīkošana objektā.",
+        "imageAlt": "Inženiertīklu un kabeļu izbūve"
       },
       "snow": {
         "title": "Sniega tīrīšana ziemā",
-        "description": "Ceļu, stāvvietu un teritoriju uzturēšana ziemas sezonā."
+        "description": "Ceļu, stāvvietu un teritoriju uzturēšana ziemas sezonā.",
+        "imageAlt": "Ziemas ceļš un sniega tīrīšana"
       },
       "documentation": {
         "title": "Dokumentācijas saskaņošana",
-        "description": "Projektu un atļauju saskaņošana ar RDĀMD, pašvaldībām un Latvijas Valsts ceļiem."
+        "description": "Projektu un atļauju saskaņošana ar RDĀMD, pašvaldībām un Latvijas Valsts ceļiem.",
+        "imageAlt": "Būvniecības dokumentācija un rasējumi"
       }
     }
   },
